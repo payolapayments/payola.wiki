@@ -1,5 +1,3 @@
-# Payola Marketplace
-
 This implements Stripe Connect-based marketplaces on top of Payola.
 
 
