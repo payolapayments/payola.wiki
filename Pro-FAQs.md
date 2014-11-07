@@ -1,8 +1,8 @@
-## How does a Pro license work?
+### How does a Pro license work?
 
 When you buy a Pro license you buy both a non-LGPL, commercial license, as well as access to additional gems that extend Payola's out-of-the-box functionality.
 
-## Who needs to buy a Pro license?
+### Who needs to buy a Pro license?
 
 Each license covers one entity that benefits from Pro.
 
@@ -11,7 +11,7 @@ Each license covers one entity that benefits from Pro.
 * If you build multiple applications for the same client they only need to buy one license.
 * If you want to include Payola Pro in an application and then sell it in a situation that would make license procurement for customers impractical, please [email me](mailto:hi@payola.io) and we can work something out.
 
-## What do I get with Pro?
+### What do I get with Pro?
 
 You get a commercial, non-LGPL license. In addition, you get priority email support (the email address is in your member dashboard). You also get access to additional functionality by way of some installable Gems. When you buy Pro you will get a unique URL to paste into your `Gemfile` to get access to the gems. The current list of extensions is:
 
