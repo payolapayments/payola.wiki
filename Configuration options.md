@@ -158,7 +158,9 @@ You can override the GUID generator that Payola uses. By default it generates a 
 
 ```ruby
 Payola.configure do |config|
-  config.guid_generator = lambda { SecureRandom.hex(20) }
+  config.guid_generator = lambda do
+    SecureRandom.random_number(1_000_000_000).to_s(32)
+  end
 end
 ```
 
