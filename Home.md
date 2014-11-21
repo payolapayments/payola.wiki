@@ -1,6 +1,8 @@
-Welcome to the Payola wiki!
+## Core Payola
 
-See the [README](https://github.com/peterkeen/payola/) for the most up to date documentation about core Payola.
+* [[One Time Payments]]
+* [[Subscriptions]]
+* [[Configuration Options]]
 
 ## Payola Pro
 
