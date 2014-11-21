@@ -1,5 +1,3 @@
-## Subscriptions
-
 Payola has comprehensive support for Stripe subscriptions.
 
 ### Subscription Plans
