@@ -28,8 +28,8 @@ A plan model requires a few attributes:
 Currently we only support custom subscription forms. Here's an example:
 
 ```rhtml
-<%= form_for @plan, url: '/', method: :post, html: {
-      class: 'payola-subscription-form',
+<%= form_for @object, url: '/some/controller', method: :post, html: {
+      class: 'payola-onestep-subscription-form',
       'data-payola-base-path' => '/payola',
       'data-payola-plan-type' => @plan.plan_class,
       'data-payola-plan-id' => @plan.id
@@ -49,19 +49,42 @@ Currently we only support custom subscription forms. Here's an example:
 <% end %>
 ```
 
-You trigger the subscription behavior by setting the class `payola-subscription-form` and configure it with `data` attributes. There are currently three data attributes that all must be present:
+You trigger the subscription behavior by setting the class `payola-onestep-subscription-form` and configure it with `data` attributes. There are currently three data attributes that all must be present:
 
 * `payola-base-path` is the path where you've mounted Payola in your routes, which is usually `/payola`.
 * `payola-plan-type` is the value returned by `plan_type` on the object that includes `Payola::Plan`.
 * `payola-plan-id` is the value returned by `id` on the object that includes `Payola::Plan`.
 
-When you submit the form Payola takes over, contacting Stripe to generate a token from the `data-stripe` inputs. When Payola is done processing, it will submit the form to the original URL which will receive a param named `payola_subscription_guid`. You can look up the corresponding `Payola::Subscription` like this:
+When the customer fills out this form and hits the submit button, Payola will:
+
+1. Contact Stripe to get a token from the credit card information
+2. POST your form *asynchronously* (see below for an example controller)
+3. Creates the Stripe::Subscription record *asynchronously*
+4. On the client, waits for subscription processing to finish before redirecting to the URL specified by `YourPlanClass#redirect_path`
+
+Here's what your subscription controller should look like:
 
 ```ruby
-subscription = Payola::Subscription.find_by(guid: params[:payola_subscription_guid])
+class SomeController < ApplicationController
+  # bring in the `render_payola_status` helper.
+  include Payola::StatusBehavior
+
+  def create
+    # do any required setup here, including finding or creating the owner object
+    owner = current_user # this is just an example for Devise
+
+    # set your plan in the params hash
+    params[:plan] = SubscriptionPlan.find_by(id: params[:plan_id])
+
+    # call Payola::CreateSubscription
+    subscription = Payola::CreateSubscription.call(params, owner)
+
+    # Render the status json that Payola's javascript expects
+    render_payola_status(subscription)
+  end
+end
 ```
 
-In this action you should set the subscription's `owner` attribute to something useful, like `current_user` for Devise.
 
 ### Canceling Subscriptions
 
