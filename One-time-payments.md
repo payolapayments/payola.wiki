@@ -60,7 +60,7 @@ This will insert a Stripe Checkout button. The `checkout` partial has a bunch of
 * `panel_label`: The label of the button in the Checkout popup.
 * `allow_remember_me`: Whether to show the Remember me checkbox. Defaults to true.
 * `email`: Email address to pre-fill. Defaults to blank.
-* `custom_fields`: Data to pass to the `charge_verifier` (see below)
+* `custom_fields`: Data to pass to the `charge_verifier` (see [Configuration Options](https://github.com/peterkeen/payola/wiki/Configuration-options#pre-charge-filter))
 
 ### Custom Forms
 
