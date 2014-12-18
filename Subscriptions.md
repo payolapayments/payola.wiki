@@ -126,6 +126,6 @@ You can pass a coupon code to Payola by adding a `data-stripe="coupon"` input to
 
 ### Subscription Quantity
 
-Currently, a quantity of 1 is passed to Stripe upon creation of a Subscription. If you'd like to pass a different quantity (see [this](https://stripe.com/blog/new-recurring-billing-features) for reasons why you might want to do this), add a `data-stripe="quantity"` input to your form. The quantity will be passed directly to Stripe and attached to the subscription.
+Currently, a quantity of 1 is passed to Stripe upon creation of a Subscription. If you'd like to pass a different quantity (see [this](https://stripe.com/blog/new-recurring-billing-features) and [this](https://support.stripe.com/questions/how-can-i-create-plans-that-dont-have-a-fixed-price) for reasons why you might want to do this), add a `data-stripe="quantity"` input to your form. The quantity will be passed directly to Stripe and attached to the subscription.
 
 Also, if you'd like to update the quantity of the subscription later (e.g. customer adds users to their account, and you charge $/user/month), you can `POST` a form to `payola.cancel_subscription_path(subscription.guid)` with a quantity parameter.
