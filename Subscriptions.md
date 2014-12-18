@@ -129,3 +129,11 @@ You can pass a coupon code to Payola by adding a `data-stripe="coupon"` input to
 Currently, a quantity of 1 is passed to Stripe upon creation of a Subscription. If you'd like to pass a different quantity (see [this](https://stripe.com/blog/new-recurring-billing-features) and [this](https://support.stripe.com/questions/how-can-i-create-plans-that-dont-have-a-fixed-price) for reasons why you might want to do this), add a `data-stripe="quantity"` input to your form. The quantity will be passed directly to Stripe and attached to the subscription.
 
 Also, if you'd like to update the quantity of the subscription later (e.g. customer adds users to their account, and you charge $/user/month), you can `POST` a form to `payola.change_subscription_quantity_path(subscription.guid)` with a quantity parameter, or you can simply call `Payola::ChangeSubscriptionQuantity.call(subscription, quantity)`, where `subscription` is a `Payola::Subscription` and `quantity` is an `integer`.
+
+**Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to modify the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription`, which takes the subscription in question and returns true or false. For Devise this should look something like:
+
+```ruby
+def payola_can_modify_subscription?(subscription)
+  subscription.owner == current_user
+end
+```
