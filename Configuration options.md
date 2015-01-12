@@ -102,6 +102,12 @@ end
 
 `event_filter` takes an event and returns either `nil` or an event. If you return nil, the event ID will be recorded in the database but no further action will be taken. Returning the event allows processing to continue.
 
+#### Note: 'Test Webhooks' Button on Stripe Dashboard
+
+This button sends an example event to your webhook urls, including an id of evt_00000000000000. To confirm that Stripe sent the webhook, StripeEvent attempts to retrieve the event details from Stripe using the given id. In this case the event does not exist and StripeEvent responds with 401 Unauthorized. Instead of using the 'Test Webhooks' button, trigger webhooks by using the Stripe API or Dashboard to create test payments, customers, etc.
+
+[You can read more about stripe event here.](https://github.com/integrallis/stripe_event#note-test-webhooks-button-on-stripe-dashboard)
+
 ### Background Jobs
 
 Payola will attempt to auto-detect the job queuing system you are using. It currently supports the following systems:
