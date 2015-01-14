@@ -98,7 +98,7 @@ This will insert a Stripe Checkout button. The `checkout` partial has a bunch of
 * `plan`: The plan to subscribe to. Required.
 * `button_text`: What to put on the button. Defaults to "Subscribe Now"
 * `button_class`: What class to put on the actual button. Defaults to "stripe-button-el".
-* `quantity`: The quantity of this subscription. Defaults to 1. (see [this](https://stripe.com/blog/new-recurring-billing-features) and [this](https://support.stripe.com/questions/how-can-i-create-plans-that-dont-have-a-fixed-price)
+* `quantity`: The quantity of this subscription. Defaults to 1. (see [this](https://stripe.com/blog/new-recurring-billing-features) and [this](https://support.stripe.com/questions/how-can-i-create-plans-that-dont-have-a-fixed-price))
 * `name`: What to put at the top of the Checkout popup. Defaults to `plan.name`.
 * `description`: What to show as the description in the popup. Defaults to plan name + (the formatted price * quantity).
 * `plan_image_path`: An image to insert into the Checkout popup. Defaults to blank.
