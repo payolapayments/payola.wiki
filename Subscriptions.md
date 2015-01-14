@@ -95,8 +95,8 @@ To subscribe using the checkout button, use the `checkout` partial like this:
 
 This will insert a Stripe Checkout button. The `checkout` partial has a bunch of options:
 
-* `plan`: The product to sell. Required.
-* `button_text`: What to put on the button. Defaults to "Pay Now"
+* `plan`: The plan to subscribe to. Required.
+* `button_text`: What to put on the button. Defaults to "Subscribe Now"
 * `button_class`: What class to put on the actual button. Defaults to "stripe-button-el".
 * `quantity`: The quantity of this subscription. Defaults to 1. (see [this](https://stripe.com/blog/new-recurring-billing-features) and [this](https://support.stripe.com/questions/how-can-i-create-plans-that-dont-have-a-fixed-price)
 * `name`: What to put at the top of the Checkout popup. Defaults to `plan.name`.
