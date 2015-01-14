@@ -25,7 +25,7 @@ A plan model requires a few attributes:
 
 ### Forms
 
-Currently we only support custom subscription forms. Here's an example:
+Currently we only support custom subscription forms and the checkout button. Here's an example of a custom subscription form:
 
 ```rhtml
 <%= form_for @object, url: '/some/controller', method: :post, html: {
@@ -85,6 +85,27 @@ class SomeController < ApplicationController
 end
 ```
 
+### Checkout Button
+
+To subscribe using the checkout button, use the `checkout` partial like this:
+
+```rhtml
+<%= render 'payola/subscriptions/checkout', plan: YourSubscriptionPlanClass.first %>
+```
+
+This will insert a Stripe Checkout button. The `checkout` partial has a bunch of options:
+
+* `plan`: The product to sell. Required.
+* `button_text`: What to put on the button. Defaults to "Pay Now"
+* `button_class`: What class to put on the actual button. Defaults to "stripe-button-el".
+* `quantity`: The quantity of this subscription. Defaults to 1. (see [this](https://stripe.com/blog/new-recurring-billing-features) and [this](https://support.stripe.com/questions/how-can-i-create-plans-that-dont-have-a-fixed-price)
+* `name`: What to put at the top of the Checkout popup. Defaults to `plan.name`.
+* `description`: What to show as the description in the popup. Defaults to plan name + (the formatted price * quantity).
+* `plan_image_path`: An image to insert into the Checkout popup. Defaults to blank.
+* `panel_label`: The label of the button in the Checkout popup.
+* `allow_remember_me`: Whether to show the Remember me checkbox. Defaults to true.
+* `email`: Email address to pre-fill. Defaults to blank.
+* `custom_fields`: Data to pass to the `charge_verifier` (see [Configuration Options](https://github.com/peterkeen/payola/wiki/Configuration-options#pre-charge-filter))
 
 ### Canceling Subscriptions
 
