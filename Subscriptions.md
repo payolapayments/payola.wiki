@@ -103,7 +103,7 @@ This will insert a Stripe Checkout button. The `checkout` partial has a bunch of
 * `description`: What to show as the description in the popup. Defaults to plan name + ((the formatted price * quantity) per month).
 * `plan_image_path`: An image to insert into the Checkout popup. Defaults to blank.
 * `panel_label`: The label of the button in the Checkout popup.
-* `allow_remember_me`: Whether to show the Remember me checkbox. Defaults to true.
+* `allow_remember_me`: Whether to show the Remember me checkbox. Defaults to false.
 * `email`: Email address to pre-fill. Defaults to blank.
 * `custom_fields`: Data to pass to the `charge_verifier` (see [Configuration Options](https://github.com/peterkeen/payola/wiki/Configuration-options#pre-charge-filter))
 
