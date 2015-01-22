@@ -25,7 +25,7 @@ A plan model requires a few attributes:
 
 ### Forms
 
-Currently we only support custom subscription forms and the checkout button. Here's an example of a custom subscription form:
+Currently we only support [custom forms](https://github.com/peterkeen/payola/wiki/One-time-payments#custom-forms) and the checkout button. Here's an example of a custom subscription form:
 
 ```rhtml
 <%= form_for @object, url: '/some/controller', method: :post, html: {
