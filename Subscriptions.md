@@ -1,8 +1,14 @@
-Payola has comprehensive support for Stripe subscriptions.
+To create a subscription you first need a `SubscriptionPlan` model:
 
-### Subscription Plans
+```bash
+$ rails g model SubscriptionPlan \
+      amount:integer \
+      interval:string \
+      stripe_id:string \
+      name:string
+```
 
-To create a subscription you first need a `SubscriptionPlan` model, which should include`Payola::Plan`.
+Make sure you include `Payola::Plan`:
 
 ```ruby
 class SubscriptionPlan < ActiveRecord::Base
@@ -10,7 +16,7 @@ class SubscriptionPlan < ActiveRecord::Base
 end
 ```
 
-A plan model requires a few attributes:
+A plan model requires a few attributes and has some more optional ones:
 
 * `amount:integer`, (attribute) an amount in the format that Stripe expects. For USD this is cents.
 * `interval:string`, (attribute) one of `'day'`,`'week'`,`'month'`, or `'year'`
@@ -49,7 +55,7 @@ Currently we only support [custom forms](https://github.com/peterkeen/payola/wik
 <% end %>
 ```
 
-You trigger the subscription behavior by setting the class `payola-onestep-subscription-form` and configure it with `data` attributes. There are currently three data attributes that all must be present:
+Payola's subscription behavior is triggered by the class `payola-onestep-subscription-form` on the form and configured with `data` attributes. There are currently three data attributes that all must be present:
 
 * `payola-base-path` is the path where you've mounted Payola in your routes, which is usually `/payola`.
 * `payola-plan-type` is the value returned by `plan_type` on the object that includes `Payola::Plan`.
@@ -60,12 +66,23 @@ When the customer fills out this form and hits the submit button, Payola will:
 1. Contact Stripe to get a token from the credit card information
 2. POST your form *asynchronously* (see below for an example controller)
 3. Creates the Stripe::Subscription record *asynchronously*
-4. On the client, waits for subscription processing to finish before redirecting to the URL specified by `YourPlanClass#redirect_path`
-
-Here's what your subscription controller should look like:
+4. On the client, waits for subscription processing to finish before redirecting to the URL specified by `SubscriptionPlan#redirect_path`. Here's what that should look like:
 
 ```ruby
-class SomeController < ApplicationController
+class SubscriptionPlan < ActiveRecord::Base
+  include Payola::Plan
+
+  def redirect_path(subscription)
+    # you can return any path here, possibly referencing the given subscription
+    '/'
+  end
+end
+```
+
+Here's what the `create` action in your subscription controller should look like:
+
+```ruby
+class SubscriptionsController < ApplicationController
   # bring in the `render_payola_status` helper.
   include Payola::StatusBehavior
 
@@ -83,6 +100,12 @@ class SomeController < ApplicationController
     render_payola_status(subscription)
   end
 end
+```
+
+Make sure to add it to your `config/routes.rb` as well:
+
+```ruby
+resources :subscriptions
 ```
 
 ### Checkout Button
