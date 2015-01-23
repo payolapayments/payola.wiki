@@ -34,6 +34,7 @@ A plan model requires a few attributes and has some more optional ones:
 Currently we only support [custom forms](https://github.com/peterkeen/payola/wiki/One-time-payments#custom-forms) and the checkout button. Here's an example of a custom subscription form:
 
 ```rhtml
+<%= render 'payola/transactions/stripe_header' %> <!-- this can go in <head> or at the bottom of <body> -->
 <%= form_for @object, url: '/some/controller', method: :post, html: {
       class: 'payola-onestep-subscription-form',
       'data-payola-base-path' => '/payola',
