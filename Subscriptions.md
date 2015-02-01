@@ -1,3 +1,18 @@
+### Installation
+
+Add Payola to your Gemfile:
+
+```ruby
+gem 'payola-payments'
+```
+
+Run the installer and install the migrations:
+
+```bash
+$ rails g payola:install
+$ rake db:migrate
+```
+
 To create a subscription you first need a `SubscriptionPlan` model:
 
 ```bash
