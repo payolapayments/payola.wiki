@@ -46,18 +46,18 @@ A plan model requires a few attributes and has some more optional ones:
 
 ### Forms
 
-Currently we only support [custom forms](https://github.com/peterkeen/payola/wiki/One-time-payments#custom-forms) and the checkout button. Here's an example of a custom subscription form:
+Currently we only support [custom forms](https://github.com/peterkeen/payola/wiki/One-time-payments#custom-forms) and the checkout button. Here's an example of a custom subscription form that you can drop right into `app/views/subscriptions/new.html.erb`:
 
 ```rhtml
  <!-- this header can go in <head> or at the bottom of <body> -->
 <%= render 'payola/transactions/stripe_header' %>
 
-<%= form_for @object, url: '/some/controller', method: :post, html: {
+<%= form_tag('/subscriptions',
       class: 'payola-onestep-subscription-form',
       'data-payola-base-path' => '/payola',
       'data-payola-plan-type' => @plan.plan_class,
       'data-payola-plan-id' => @plan.id
-  } do |f| %>
+  ) do |f| %>
   <span class="payola-payment-error"></span>
   Email:<br>
   <input type="email" name="stripeEmail" data-payola="email"></input><br>
@@ -97,12 +97,16 @@ class SubscriptionPlan < ActiveRecord::Base
 end
 ```
 
-Here's what the `create` action in your subscription controller should look like:
+Here's what your subscriptions controller should look like:
 
 ```ruby
 class SubscriptionsController < ApplicationController
   # bring in the `render_payola_status` helper.
   include Payola::StatusBehavior
+
+  def new
+    @plan = SubscriptionPlan.first
+  end
 
   def create
     # do any required setup here, including finding or creating the owner object
@@ -134,7 +138,37 @@ To subscribe using the checkout button, use the `checkout` partial like this:
 <%= render 'payola/subscriptions/checkout', plan: YourSubscriptionPlanClass.first %>
 ```
 
-This will insert a Stripe Checkout button. The `checkout` partial has a bunch of options:
+This will insert a Stripe Checkout button.
+
+**Important note**: When you use the checkout button with subscriptions payola does *not* use the controller setup we talked about above. Instead, it will redirect to the plan's `redirect_url`. You can attach an owner by setting an event subscriber for `payola.subscription.activate`:
+
+```ruby
+Payola.configure do |config|
+  config.subscribe('payola.subscription.activate') do |sub|
+    user = User.find_by(email: email_address)
+  
+    if user.nil?
+      raw_token, enc_token = Devise.token_generator.generate(
+                   User, :reset_password_token)
+      password = SecureRandom.hex(32)
+  
+      user = User.create!(
+        email: email_address,
+        password: password,
+        password_confirmation: password,
+        reset_password_token: enc_token,
+        reset_password_sent_at: Time.now
+      )
+      WhateverYourPasswordMailerIsNamed.whatever_the_mail_method_is(user, raw_token).deliver
+    end
+
+    sub.owner = user
+    sub.save!
+  end
+end
+``` 
+
+The `checkout` partial has a bunch of options:
 
 * `plan`: The plan to subscribe to. Required.
 * `button_text`: What to put on the button. Defaults to "Subscribe Now"
@@ -147,6 +181,8 @@ This will insert a Stripe Checkout button. The `checkout` partial has a bunch of
 * `allow_remember_me`: Whether to show the Remember me checkbox. Defaults to false.
 * `email`: Email address to pre-fill. Defaults to blank.
 * `custom_fields`: Data to pass to the `charge_verifier` (see [Configuration Options](https://github.com/peterkeen/payola/wiki/Configuration-options#pre-charge-filter))
+
+
 
 ### Canceling Subscriptions
 
