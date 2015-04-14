@@ -144,7 +144,7 @@ This will insert a Stripe Checkout button.
 
 ```ruby
 Payola.configure do |config|
-  config.subscribe('payola.subscription.activate') do |sub|
+  config.subscribe('payola.subscription.active') do |sub|
     user = User.find_by(email: email_address)
   
     if user.nil?
