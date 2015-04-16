@@ -46,6 +46,8 @@
     * `trial_period_days:integer`, (attribute) *optional* the number of days for
   the trial period on this plan
 
+  **PLEASE NOTE:** creating a new plan will queue a background job to create it on Stripe if it does not exists.
+
 ### Forms
 
 Currently we only support [custom forms](https://github.com/peterkeen/payola/wiki/One-time-payments#custom-forms) and the checkout button. Here's an example of a custom subscription form that you can drop right into `app/views/subscriptions/new.html.erb`:
