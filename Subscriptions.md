@@ -1,49 +1,49 @@
 ### Installation
 
-Add Payola to your Gemfile:
+1. Add Payola to your Gemfile:
 
-```ruby
-gem 'payola-payments'
-```
+    ```ruby
+    gem 'payola-payments'
+    ```
 
-Run the installer and install the migrations:
+2. Run the installer and install the migrations:
 
-```bash
-$ rails g payola:install
-$ rake db:migrate
-```
+    ```bash
+    $ rails g payola:install
+    $ rake db:migrate
+    ```
 
-Configure Payola for your needs. You can find out more in https://github.com/peterkeen/payola/wiki/Configuration-options.
+3. Configure Payola for your needs. You can find out more in https://github.com/peterkeen/payola/wiki/Configuration-options.
 
-To create a subscription you first need a `SubscriptionPlan` model:
+4. To create a subscription you first need a `SubscriptionPlan` model:
 
-```bash
-$ rails g model SubscriptionPlan \
-      amount:integer \
-      interval:string \
-      stripe_id:string \
-      name:string
-```
+    ```bash
+    $ rails g model SubscriptionPlan \
+          amount:integer \
+          interval:string \
+          stripe_id:string \
+          name:string
+    ```
 
-Make sure you include `Payola::Plan`:
+    Make sure you include `Payola::Plan`:
 
-```ruby
-class SubscriptionPlan < ActiveRecord::Base
-  include Payola::Plan
-end
-```
+    ```ruby
+    class SubscriptionPlan < ActiveRecord::Base
+      include Payola::Plan
+    end
+    ```
 
-A plan model requires a few attributes and has some more optional ones:
+    A plan model requires a few attributes and has some more optional ones:
 
-* `amount:integer`, (attribute) an amount in the format that Stripe expects. For USD this is cents.
-* `interval:string`, (attribute) one of `'day'`,`'week'`,`'month'`, or `'year'`
-* `stripe_id:string`, (attribute) a unique identifier used at Stripe to
+    * `amount:integer`, (attribute) an amount in the format that Stripe expects. For USD this is cents.
+    * `interval:string`, (attribute) one of `'day'`,`'week'`,`'month'`, or `'year'`
+    * `stripe_id:string`, (attribute) a unique identifier used at Stripe to
   identify this plan
-* `name:string`, (attribute) a name describing this plan that will appear on
+    * `name:string`, (attribute) a name describing this plan that will appear on
   customer invoices
-* `interval_count:integer`, (attribute) *optional* the number of intervals between each
+    * `interval_count:integer`, (attribute) *optional* the number of intervals between each
   subscription
-* `trial_period_days:integer`, (attribute) *optional* the number of days for
+    * `trial_period_days:integer`, (attribute) *optional* the number of days for
   the trial period on this plan
 
 ### Forms
