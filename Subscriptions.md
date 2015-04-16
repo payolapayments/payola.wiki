@@ -13,6 +13,8 @@ $ rails g payola:install
 $ rake db:migrate
 ```
 
+Configure Payola for your needs. You can find out more in https://github.com/peterkeen/payola/wiki/Configuration-options.
+
 To create a subscription you first need a `SubscriptionPlan` model:
 
 ```bash
