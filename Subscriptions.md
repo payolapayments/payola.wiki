@@ -144,7 +144,7 @@ To subscribe using the checkout button, use the `checkout` partial like this:
 
 This will insert a Stripe Checkout button.
 
-**Important note**: When you use the checkout button with subscriptions payola does *not* use the controller setup we talked about above. Instead, it will redirect to the plan's `redirect_url`. You can attach an owner by setting an event subscriber for `payola.subscription.activate`:
+**Important note**: When you use the checkout button with subscriptions payola does *not* use the controller setup we talked about above. Instead, it will redirect to the plan's `redirect_url`. You can attach an owner by setting an event subscriber for `payola.subscription.active`:
 
 ```ruby
 Payola.configure do |config|
