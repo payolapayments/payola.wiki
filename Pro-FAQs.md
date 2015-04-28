@@ -17,8 +17,15 @@ See the [full license](https://github.com/peterkeen/payola/blob/master/COMM-LICE
 
 You get a commercial, non-LGPL license. In addition, you get priority email support (the email address is in your member dashboard). You also get access to additional functionality by way of some installable Gems. When you buy Pro you will get a unique URL to paste into your `Gemfile` to get access to the gems. The current list of extensions is:
 
-* Stripe Connect Marketplaces
-* Auto-add customers to a Mailchimp list
-* Auto-add customers to your Mixpanel data
+* Pre-built subscription plan integration and admin
+* Pre-built one-time products integration and admin
+* Pre-built Devise-based signup form
+
+Coming soon:
+
+* Push notifications for successful payments
+* Easy-to-use Stripe Connect integration
+* Mailchimp Integration
+* Mixpanel integration
 
 There's more to come. If you're looking for a specific integration or piece of functionality, [email me](mailto:hi@payola.io).
