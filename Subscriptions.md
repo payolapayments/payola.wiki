@@ -149,7 +149,7 @@ This will insert a Stripe Checkout button.
 ```ruby
 Payola.configure do |config|
   config.subscribe('payola.subscription.active') do |sub|
-    user = User.find_by(email: email_address)
+    user = User.find_by(email: sub.email)
   
     if user.nil?
       raw_token, enc_token = Devise.token_generator.generate(
@@ -157,7 +157,7 @@ Payola.configure do |config|
       password = SecureRandom.hex(32)
   
       user = User.create!(
-        email: email_address,
+        email: sub.email,
         password: password,
         password_confirmation: password,
         reset_password_token: enc_token,
