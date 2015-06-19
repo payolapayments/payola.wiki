@@ -224,7 +224,7 @@ end
 
 ### Subscription Coupons
 
-You can pass a coupon code to Payola by adding a `data-stripe="coupon"` input to your form. The coupon code will be passed directly to Stripe and attached to the subscription.
+You can pass a coupon code to Payola by adding a `data-payola="coupon"` input to your form. The coupon code will be passed directly to Stripe and attached to the subscription.
 
 ### Subscription Quantity
 
