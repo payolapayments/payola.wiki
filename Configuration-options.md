@@ -59,7 +59,7 @@ end
 You can optionally pass some data through the checkout button partial using the `custom_fields` option. This will be presented as a second argument to `charge_verifier`. For example:
 
 ```rhtml
-<%= render 'payola/transactions/checkout', custom_data: {'hi' => 'there'} %>
+<%= render 'payola/transactions/checkout', custom_fields: {'hi' => 'there'} %>
 ```
 
 ```ruby
