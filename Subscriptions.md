@@ -214,7 +214,7 @@ You can upgrade and downgrade subscriptions by POSTing to `payola.change_subscri
     new_plan: @new_plan %>
 ```
 
-**Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to modify the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription`, which takes the subscription in question and returns true or false. For Devise this should look something like:
+**Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to modify the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
 
 ```ruby
 def payola_can_modify_subscription?(subscription)
@@ -232,7 +232,7 @@ Currently, a quantity of 1 is passed to Stripe upon creation of a Subscription. 
 
 Also, if you'd like to update the quantity of the subscription later (e.g. customer adds users to their account, and you charge $/user/month), you can `POST` a form to `payola.change_subscription_quantity_path(subscription.guid)` with a quantity parameter, or you can simply call `Payola::ChangeSubscriptionQuantity.call(subscription, quantity)`, where `subscription` is a `Payola::Subscription` and `quantity` is an `integer`. The latter will bypass Payola's `payola_can_modify_subscription?` method below, so check for permissions before calling the change directly.
 
-**Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to modify the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription`, which takes the subscription in question and returns true or false. For Devise this should look something like:
+**Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to modify the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
 
 ```ruby
 def payola_can_modify_subscription?(subscription)
