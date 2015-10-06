@@ -108,6 +108,10 @@ This button sends an example event to your webhook urls, including an id of evt_
 
 [You can read more about stripe event here.](https://github.com/integrallis/stripe_event#note-test-webhooks-button-on-stripe-dashboard)
 
+#### Note: 'Retry Webhook' Button on Stripe Dashboard
+
+This button re-sends a webhook, which is useful for testing your webhook subscriptions in development (using something like [Ultrahook](http://ultrahook.com/)). If you resend a webhook, you'll need to delete the existing `Payola::StripeWebhook` record for this webhook from your database, otherwise the Payola will treat it as a duplicate that has already been processed and will ignore it.
+
 ### Background Jobs
 
 Payola will attempt to auto-detect the job queuing system you are using. It currently supports the following systems:
