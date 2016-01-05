@@ -37,14 +37,10 @@
 
     * `amount:integer`, (attribute) an amount in the format that Stripe expects. For USD this is cents.
     * `interval:string`, (attribute) one of `'day'`,`'week'`,`'month'`, or `'year'`
-    * `stripe_id:string`, (attribute) a unique identifier used at Stripe to
-  identify this plan
-    * `name:string`, (attribute) a name describing this plan that will appear on
-  customer invoices
-    * `interval_count:integer`, (attribute) *optional* the number of intervals between each
-  subscription
-    * `trial_period_days:integer`, (attribute) *optional* the number of days for
-  the trial period on this plan
+    * `stripe_id:string`, (attribute) a unique identifier used at Stripe to identify this plan
+    * `name:string`, (attribute) a name describing this plan that will appear on customer invoices
+    * `interval_count:integer`, (attribute) *optional* the number of intervals between each subscription
+    * `trial_period_days:integer`, (attribute) *optional* the number of days for the trial period on this plan
 
   **PLEASE NOTE:** creating a new plan will queue a background job to create it on Stripe if it does not exists.
 
