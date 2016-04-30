@@ -202,12 +202,13 @@ end
 
 ### Upgrades / Downgrades
 
-You can upgrade and downgrade subscriptions by POSTing to `payola.change_subscription_plan_path(subscription)` and passing `plan_class` and `plan_id` for the new plan as params. Payola provides a partial for you:
+You can upgrade and downgrade subscriptions by POSTing to `payola.change_subscription_plan_path(subscription)` and passing `plan_class` and `plan_id` for the new plan as params. You can also pass an optional `quantity` parameter if you require it. Payola provides a partial for you:
 
 ```rhtml
 <%= render 'payola/subscriptions/change_plan',
     subscription: @subscription,
-    new_plan: @new_plan %>
+    new_plan: @new_plan,
+    quantity: 1 %>
 ```
 
 **Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to modify the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
