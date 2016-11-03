@@ -4,4 +4,6 @@
 * [[Subscriptions]]
 * [[Configuration Options]]
 
+## Other
+
 * [[Debugging]]
