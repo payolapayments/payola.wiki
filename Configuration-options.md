@@ -8,15 +8,15 @@ Payola.configure do |payola|
   # payola.default_currency = 'gbp'
 
   payola.subscribe 'payola.book.sale.finished' do |sale|
-    SaleMailer.receipt(sale.guid).deliver
+    YourCustomMailer.receipt(sale.guid).deliver
   end
 
   payola.subscribe 'payola.book.sale.failed' do |sale|
-    SaleMailer.admin_failed(sale.guid).deliver
+    YourCustomMailer.admin_failed(sale.guid).deliver
   end
 
   payola.subscribe 'payola.book.sale.refunded' do |sale|
-    SaleMailer.admin_refunded(sale.guid).deliver
+    YourCustomMailer.admin_refunded(sale.guid).deliver
   end
 end
 ```
@@ -84,7 +84,7 @@ To subscribe to a webhook event:
 Payola.configure do |payola|
   payola.subscribe 'charge.succeeded' do |event|
     sale = Payola::Sale.find_by(stripe_id: event.data.object.id)
-    SaleMailer.admin_receipt(sale.guid)
+    YourCustomMailer.admin_receipt(sale.guid)
   end
 end
 ```
