@@ -15,7 +15,11 @@
 
 3. Configure Payola for your needs. You can find out more in https://github.com/peterkeen/payola/wiki/Configuration-options.
 
-4. To create a subscription you first need a `SubscriptionPlan` model:
+4. Add the models
+
+    For this wiki page we'll use three models: Plan, SubscriptionPlan, and Subscription. 
+
+    To create a subscription you first need a `SubscriptionPlan` model:
 
     ```bash
     $ rails g model SubscriptionPlan \
