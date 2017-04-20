@@ -1,0 +1,1 @@
+Want to sponsor Payola development? Head on over to [Patreon](https://www.patreon.com/user?u=5541136).
