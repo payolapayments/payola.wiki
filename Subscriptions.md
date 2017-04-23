@@ -17,9 +17,8 @@
 
 4. Add the models
 
-    For this wiki page we'll use three models: Plan, SubscriptionPlan, and Subscription. 
+    Payola has it's own Subscription model, but you'll need to create one to represent your plans. We'll create a `SubscriptionPlan` model here:
 
-    To create a subscription you first need a `SubscriptionPlan` model:
 
     ```bash
     $ rails g model SubscriptionPlan \
@@ -45,6 +44,8 @@
     * `name:string`, (attribute) a name describing this plan that will appear on customer invoices
     * `interval_count:integer`, (attribute) *optional* the number of intervals between each subscription
     * `trial_period_days:integer`, (attribute) *optional* the number of days for the trial period on this plan
+
+You can of course also add your own attributes to use in relation to the plan.
 
   **PLEASE NOTE:** creating a new plan will queue a background job to create it on Stripe if it does not exists.
 
