@@ -134,6 +134,14 @@ Make sure to add it to your `config/routes.rb` as well:
 resources :subscriptions
 ```
 
+You can add a relation between the owner and the subscription. 
+
+```
+class User < ApplicationRecord
+  has_one :subscription, class_name: Payola::Subscription, foreign_key: :owner_id
+end
+```
+
 ### Checkout Button
 
 To subscribe using the checkout button, use the `checkout` partial like this:
