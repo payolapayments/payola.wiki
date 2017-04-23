@@ -196,6 +196,15 @@ You can add a button to cancel a subscription like this:
 <%= render 'payola/subscriptions/cancel', subscription: @subscription %>
 ```
 
+The `cancel` partial has the following options:
+
+* `button_class`: The CSS class to give the button.
+* `button_text`: What to put on the button. Defaults to "Cancel Subscription"
+* `button_id`: the ID to assign to the button
+* `confirm_text`: the test for the JS alert. Defaults to "Are you sure?"
+* `url`: the path to submit cancelation to. Defaults to "payola.cancel_subscription_path(subscription.guid)"
+* `at_period_end`: if true, cancel subscription at end of billing period. Defaults to "false" (immediate)
+
 **Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to cancel the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
 
 ```ruby
