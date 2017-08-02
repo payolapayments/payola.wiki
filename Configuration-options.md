@@ -1,21 +1,21 @@
 ```ruby
 # config/initializers/payola.rb
 
-Payola.configure do |payola|
-  payola.secret_key = 'sk_live_iwillnevertell'
-  payola.publishable_key = 'pk_live_iguessicantell'
+Payola.configure do |config|
+  config.secret_key = 'sk_live_iwillnevertell'
+  config.publishable_key = 'pk_live_iguessicantell'
 
-  # payola.default_currency = 'gbp'
+  # config.default_currency = 'gbp'
 
-  payola.subscribe 'payola.book.sale.finished' do |sale|
+  config.subscribe 'payola.book.sale.finished' do |sale|
     YourCustomMailer.receipt(sale.guid).deliver
   end
 
-  payola.subscribe 'payola.book.sale.failed' do |sale|
+  config.subscribe 'payola.book.sale.failed' do |sale|
     YourCustomMailer.admin_failed(sale.guid).deliver
   end
 
-  payola.subscribe 'payola.book.sale.refunded' do |sale|
+  config.subscribe 'payola.book.sale.refunded' do |sale|
     YourCustomMailer.admin_refunded(sale.guid).deliver
   end
 end
@@ -49,8 +49,8 @@ You can also subscribe to generic events that do not have the `product_class` in
 You can set a callback that Payola will call immediately before attempting to make a charge. You can use this to, for example, check to see if the email address has been used already. To stop Payola from making a charge, throw a `RuntimeError`. The sale will be set to `errored` state and the message attached to the runtime error will be propogated back to the user.
 
 ```ruby
-Payola.configure do |payola|
-  payola.charge_verifier = lambda do |sale|
+Payola.configure do |config|
+  config.charge_verifier = lambda do |sale|
     raise "Improper sale!" unless sale.amount > 10_000_000
   end
 end
@@ -63,8 +63,8 @@ You can optionally pass some data through the checkout button partial using the 
 ```
 
 ```ruby
-Payola.configure do |payola|
-  payola.charge_verifier = lambda do |sale, custom_data|
+Payola.configure do |config|
+  config.charge_verifier = lambda do |sale, custom_data|
     raise "Rude charge did not say hi!" unless custom_data['hi']
   end
 end
@@ -81,8 +81,8 @@ You can subscribe to any webhook events you want as well. Payola will dedupe eve
 To subscribe to a webhook event:
 
 ```ruby
-Payola.configure do |payola|
-  payola.subscribe 'charge.succeeded' do |event|
+Payola.configure do |config|
+  config.subscribe 'charge.succeeded' do |event|
     sale = Payola::Sale.find_by(stripe_id: event.data.object.id)
     YourCustomMailer.admin_receipt(sale.guid)
   end
@@ -92,8 +92,8 @@ end
 Payola uses `StripeEvent#event_retriever` internally. If you would like to customize or filter the events that come through, use Payola's `event_filter`:
 
 ```ruby
-Payola.configure do |payola|
-  payola.event_filter = lambda do |event|
+Payola.configure do |config|
+  config.event_filter = lambda do |event|
     return nil unless event.blah?
     event
   end
