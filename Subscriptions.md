@@ -196,6 +196,15 @@ The `checkout` partial has a bunch of options:
 * `custom_fields`: Data to pass to the `charge_verifier` (see [Configuration Options](https://github.com/peterkeen/payola/wiki/Configuration-options#pre-charge-filter))
 
 
+### PLEASE NOTE: Permissions for subscription changes
+**By default, for Canceling/Upgrading/Downgrading/Subscription quantity updates,** Payola does *no checking* to verify that the current user actually has permission to cancel the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
+
+```ruby
+def payola_can_modify_subscription?(subscription)
+  subscription.owner == current_user
+end
+```
+
 
 ### Canceling Subscriptions
 
@@ -214,13 +223,6 @@ The `cancel` partial has the following options:
 * `url`: the path to submit cancelation to. Defaults to "payola.cancel_subscription_path(subscription.guid)"
 * `at_period_end`: if true, cancel subscription at end of billing period. Defaults to "false" (immediate)
 
-**Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to cancel the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
-
-```ruby
-def payola_can_modify_subscription?(subscription)
-  subscription.owner == current_user
-end
-```
 
 ### Upgrades / Downgrades
 
@@ -233,14 +235,6 @@ You can upgrade and downgrade subscriptions by POSTing to `payola.change_subscri
     quantity: 1 %>
 ```
 
-**Important Note**: by default, Payola does *no checking* to verify that the current user actually has permission to modify the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
-
-```ruby
-def payola_can_modify_subscription?(subscription)
-  subscription.owner == current_user
-end
-```
-
 ### Subscription Coupons
 
 You can pass a coupon code to Payola by adding a `data-payola="coupon"` input to your form. The coupon code will be passed directly to Stripe and attached to the subscription.
@@ -249,4 +243,4 @@ You can pass a coupon code to Payola by adding a `data-payola="coupon"` input to
 
 Currently, a quantity of 1 is passed to Stripe upon creation of a Subscription. If you'd like to pass a different quantity (see [this](https://stripe.com/blog/new-recurring-billing-features) and [this](https://support.stripe.com/questions/how-can-i-create-plans-that-dont-have-a-fixed-price) for reasons why you might want to do this), add a `data-payola="quantity"` input to your form. The quantity will be passed directly to Stripe and attached to the subscription.
 
-Also, if you'd like to update the quantity of the subscription later (e.g. customer adds users to their account, and you charge $/user/month), you can `POST` a form to `payola.change_subscription_quantity_path(subscription.guid)` with a quantity parameter, or you can simply call `Payola::ChangeSubscriptionQuantity.call(subscription, quantity)`, where `subscription` is a `Payola::Subscription` and `quantity` is an `integer`. The latter will bypass Payola's `payola_can_modify_subscription?` method below, so check for permissions before calling the change directly.
+Also, if you'd like to update the quantity of the subscription later (e.g. customer adds users to their account, and you charge $/user/month), you can `POST` a form to `payola.change_subscription_quantity_path(subscription.guid)` with a quantity parameter, or you can simply call `Payola::ChangeSubscriptionQuantity.call(subscription, quantity)`, where `subscription` is a `Payola::Subscription` and `quantity` is an `integer`. The latter will bypass Payola's `payola_can_modify_subscription?` method, so check for permissions before calling the change directly.
