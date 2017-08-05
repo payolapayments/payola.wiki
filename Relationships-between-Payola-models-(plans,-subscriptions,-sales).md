@@ -6,7 +6,7 @@
 `has_many :subscriptions`
 
 ## Subscription.rb (Payola::Subscription)
-`has_many :sales`
+`belongs_to :affiliate`
 
 `belongs_to :plan`
 
