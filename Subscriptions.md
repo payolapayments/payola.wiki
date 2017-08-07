@@ -1,4 +1,4 @@
-### Installation
+## Installation
 
 1. Add Payola to your Gemfile:
 
@@ -47,9 +47,9 @@
 
 You can of course also add your own attributes to use in relation to the plan.
 
-  **PLEASE NOTE:** creating a new plan will queue a background job to create it on Stripe if it does not exists.
+**IMPORTANT NOTE:** creating a new plan will queue a background job to create it on Stripe if it does not exists.
 
-### Forms
+## Checkout form
 
 Currently we only support [custom forms](https://github.com/peterkeen/payola/wiki/One-time-payments#custom-forms) and the checkout button. Here's an example of a custom subscription form that you can drop right into `app/views/subscriptions/new.html.erb`:
 
@@ -143,7 +143,7 @@ class User < ApplicationRecord
 end
 ```
 
-### Checkout Button
+## Checkout button
 
 To subscribe using the checkout button, use the `checkout` partial like this:
 
@@ -196,15 +196,15 @@ The `checkout` partial has a bunch of options:
 * `custom_fields`: Data to pass to the `charge_verifier` (see [Configuration Options](https://github.com/peterkeen/payola/wiki/Configuration-options#pre-charge-filter))
 
 
-### PLEASE NOTE: Permissions for subscription changes
-**By default, for Canceling/Upgrading/Downgrading/Subscription quantity updates,** Payola does *no checking* to verify that the current user actually has permission to cancel the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
+## Permissions for subscription changes
+
+**IMPORTANT NOTE:** By default, for Canceling/Upgrading/Downgrading/Subscription quantity updates, Payola **does not check** to verify that the current user actually has permission to cancel the given subscription. To add that, implement a method in your `ApplicationController` named `payola_can_modify_subscription?`, which takes the subscription in question and returns true or false. For Devise this should look something like:
 
 ```ruby
 def payola_can_modify_subscription?(subscription)
   subscription.owner == current_user
 end
 ```
-
 
 ### Canceling Subscriptions
 
