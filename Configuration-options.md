@@ -1,3 +1,71 @@
+## Stripe Keys
+
+You can set your Stripe keys in two ways:
+
+1. By setting `STRIPE_SECRET_KEY` and `STRIPE_PUBLISHABLE_KEY` environment variables to their corresponding values.
+2. By setting the `secret_key` and `publishable_key` settings in your Payola config initializer as shown above.
+
+## Subscriptions configuration
+```ruby
+# config/initializers/payola.rb
+
+Payola.configure do |config|
+  config.secret_key = 'sk_live_iwillnevertell'
+  config.publishable_key = 'pk_live_iguessicantell'
+
+  # config.default_currency = 'gbp'
+
+  # Prevent more than one active subscription for a given member
+  config.charge_verifier = lambda do |event|
+    user = User.find_by(email: event.email)
+    if event.is_a?(Payola::Subscription) && user.subscriptions.active.any?
+      raise "Error: This user already has an active membership."
+    end
+    event.owner = user
+    event.save!
+  end
+
+  # Send invoice payment succeeded email
+  config.subscribe("invoice.payment_succeeded") do |event|
+    e = event.as_json.dig("data", "object")
+    amount = e.fetch("total")
+    date = Time.at(e.fetch("date"))
+    subscription = Payola::Subscription.find_by(stripe_id: event.data.object.subscription)
+    YourCustomMailer.payment_succeeded_email(amount, date, subscription.id).deliver
+  end
+
+  # Send invoice payment failed email
+  config.subscribe("invoice.payment_failed") do |event|
+    e = event.as_json.dig("data", "object")
+    amount = e.fetch("total")
+    date = Time.at(e.fetch("date"))
+    subscription = Payola::Subscription.find_by(stripe_id: event.data.object.subscription)
+    YourCustomMailer.payment_failed_email(amount, date, subscription.id).deliver
+  end
+
+  config.subscribe("customer.subscription.created") do |event|
+    subscription = Payola::Subscription.find_by(stripe_id: event.data.object.id)
+    YourCustomMailer.new_subscription_email(subscription.id).deliver
+  end
+
+  config.subscribe("customer.subscription.updated") do |event|
+    e = event.as_json.dig("data", "previous_attributes")
+    if e.key?("items")
+      # Send upgrade membership email
+      e = event.as_json.dig("data", "object", "items", "data").first.dig("plan")
+      new_amount = e.fetch("amount")
+      subscription = Payola::Subscription.find_by(stripe_id: event.data.object.id)
+      YourCustomMailer.upgrade_subscription_email(new_amount, subscription.id).deliver
+    else
+      # Send cancel membership email
+      subscription = Payola::Subscription.find_by(stripe_id: event.data.object.id)
+      YourCustomMailer.cancel_subscription_email(subscription.id).deliver
+    end
+  end
+end
+```
+
+## One time payments configuration
 ```ruby
 # config/initializers/payola.rb
 
@@ -20,13 +88,6 @@ Payola.configure do |config|
   end
 end
 ```
-
-### Stripe Keys
-
-You can set your Stripe keys in two ways:
-
-1. By setting `STRIPE_SECRET_KEY` and `STRIPE_PUBLISHABLE_KEY` environment variables to their corresponding values.
-2. By setting the `secret_key` and `publishable_key` settings in your Payola config initializer as shown above.
 
 ### Events
 
@@ -72,7 +133,7 @@ end
 
 Whatever data you pass through the `custom_data` option will be serialized and then signed with your Stripe secret key. You should stick to simple types like numbers, string, and hashes here, and try to minimize what you pass because it will end up both in the HTML you send to the user as well as the database.
 
-### Webhooks
+## Webhooks
 
 You can subscribe to any webhook events you want as well. Payola will dedupe events as they come in. Make sure to set your webhook address in Stripe's management interface to:
 
@@ -102,17 +163,17 @@ end
 
 `event_filter` takes an event and returns either `nil` or an event. If you return nil, the event ID will be recorded in the database but no further action will be taken. Returning the event allows processing to continue.
 
-#### Note: 'Test Webhooks' Button on Stripe Dashboard
+### Note: 'Test Webhooks' Button on Stripe Dashboard
 
 This button sends an example event to your webhook urls, including an id of evt_00000000000000. To confirm that Stripe sent the webhook, StripeEvent attempts to retrieve the event details from Stripe using the given id. In this case the event does not exist and StripeEvent responds with 401 Unauthorized. Instead of using the 'Test Webhooks' button, trigger webhooks by using the Stripe API or Dashboard to create test payments, customers, etc.
 
 [You can read more about stripe event here.](https://github.com/integrallis/stripe_event#note-test-webhooks-button-on-stripe-dashboard)
 
-#### Note: 'Retry Webhook' Button on Stripe Dashboard
+### Note: 'Retry Webhook' Button on Stripe Dashboard
 
 This button re-sends a webhook, which is useful for testing your webhook subscriptions in development (using something like [Ultrahook](http://ultrahook.com/)). If you resend a webhook, you'll need to delete the existing `Payola::StripeWebhook` record for this webhook from your database, otherwise the Payola will treat it as a duplicate that has already been processed and will ignore it.
 
-### Background Jobs
+## Background Jobs
 
 Payola will attempt to auto-detect the job queuing system you are using. It currently supports the following systems:
 
@@ -134,7 +195,7 @@ Payola.background_worker = lambda do |klass, *args|
 end
 ```
 
-### Emails
+## Emails
 
 Payola includes basic emails that you can optionally send to your customers and yourself. Opt into them like this:
 
@@ -162,7 +223,7 @@ To customize the content of the emails, copy the appropriate views ([receipt](ap
 
 You can include a PDF with your receipt by setting the `pdf_receipt` option to `true`. This will send the `receipt_pdf.html` template to [Docverter](http://www.docverter.com) for conversion to PDF. See the [Docverter README](https://github.com/docverter/docverter) for installation instructions if you would like to run your own instance.
 
-### GUID Generator
+## GUID Generator
 
 You can override the GUID generator that Payola uses. By default it generates a large random number and encodes it in Base32.
 
@@ -175,7 +236,7 @@ end
 ```
 
 
-### Owner Association
+## Owner Association
 
 `Payola::Sale` has a polymorphic `belongs_to :owner` association which you can use to assign a sale to a particular business object in your application. One way to do this is in the `charge_verifier`:
 
