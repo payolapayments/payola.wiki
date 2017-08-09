@@ -17,7 +17,7 @@
 
 4. Add the models
 
-    Payola has it's own `Payola::Subscription` model used for tracking subscrptions, but you'll need to create one to represent your plans. We'll create a `SubscriptionPlan` model here:
+    Payola has it's own `Payola::Subscription` model used for tracking subscriptions, but you'll need to create one to represent your plans. We'll create a `SubscriptionPlan` model here:
 
 
     ```bash
