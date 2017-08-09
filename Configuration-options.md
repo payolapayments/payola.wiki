@@ -15,51 +15,31 @@ Payola.configure do |config|
 
   # config.default_currency = 'gbp'
 
-  # Prevent more than one active subscription for a given member
+  # Prevent more than one active subscription for a given user
   config.charge_verifier = lambda do |event|
     user = User.find_by(email: event.email)
     if event.is_a?(Payola::Subscription) && user.subscriptions.active.any?
-      raise "Error: This user already has an active membership."
+      raise "Error: This user already has an active <plan_class>."
     end
     event.owner = user
     event.save!
   end
 
-  # Send invoice payment succeeded email
-  config.subscribe("invoice.payment_succeeded") do |event|
-    e = event.as_json.dig("data", "object")
-    amount = e.fetch("total")
-    date = Time.at(e.fetch("date"))
-    subscription = Payola::Subscription.find_by(stripe_id: event.data.object.subscription)
-    YourCustomMailer.payment_succeeded_email(amount, date, subscription.id).deliver
-  end
-
-  # Send invoice payment failed email
-  config.subscribe("invoice.payment_failed") do |event|
-    e = event.as_json.dig("data", "object")
-    amount = e.fetch("total")
-    date = Time.at(e.fetch("date"))
-    subscription = Payola::Subscription.find_by(stripe_id: event.data.object.subscription)
-    YourCustomMailer.payment_failed_email(amount, date, subscription.id).deliver
-  end
-
+  # Send create subscription email
   config.subscribe("customer.subscription.created") do |event|
     subscription = Payola::Subscription.find_by(stripe_id: event.data.object.id)
-    YourCustomMailer.new_subscription_email(subscription.id).deliver
+    YourCustomMailer.new_<plan_class>_email(subscription.id).deliver
   end
 
   config.subscribe("customer.subscription.updated") do |event|
-    e = event.as_json.dig("data", "previous_attributes")
-    if e.key?("items")
-      # Send upgrade membership email
-      e = event.as_json.dig("data", "object", "items", "data").first.dig("plan")
-      new_amount = e.fetch("amount")
-      subscription = Payola::Subscription.find_by(stripe_id: event.data.object.id)
-      YourCustomMailer.upgrade_subscription_email(new_amount, subscription.id).deliver
+    subscription = Payola::Subscription.find_by(stripe_id: event.data.object.id)
+    if event.as_json.dig("data", "previous_attributes").key?("items")
+      # Send upgrade subscription email
+      old_amount = event.as_json.dig("data", "previous_attributes", "items", "data").first.dig("plan").fetch("amount")
+      YourCustomMailer.upgrade_<plan_class>_email(old_amount, subscription.id).deliver
     else
-      # Send cancel membership email
-      subscription = Payola::Subscription.find_by(stripe_id: event.data.object.id)
-      YourCustomMailer.cancel_subscription_email(subscription.id).deliver
+      # Send cancel subscription email
+      YourCustomMailer.cancel_<plan_class>_email(subscription.id).deliver
     end
   end
 end
