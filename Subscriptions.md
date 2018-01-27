@@ -139,7 +139,7 @@ You can add a relation between the owner and the subscription.
 
 ```
 class User < ApplicationRecord
-  has_one :subscription, ->(sub) { where.not(stripe_id: nil) }, class_name: Payola::Subscription, foreign_key: :owner_id
+  has_one :subscription, ->(sub) { where.not(stripe_id: nil) }, class_name: "Payola::Subscription", foreign_key: :owner_id
 end
 ```
 
